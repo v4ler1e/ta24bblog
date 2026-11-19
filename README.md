@@ -1,58 +1,96 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# BLOG
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel 13 practice project with Blade, Breeze, Tailwind CSS, and daisyUI. The home page shows posts generated with Faker. The `/buttons` page demonstrates the Bootstrap primary button styles using Tailwind utility classes.
 
-## About Laravel
+## 1. Install the tools
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Install [Git for Windows](https://gitforwindows.org/) and open Git Bash.
+- Install [VS Code](https://code.visualstudio.com/download).
+- Install PHP 8.5 from PowerShell with `winget install --id PHP.PHP.8.5 -e`, then install [Composer 2](https://getcomposer.org/download/) using the Windows installer.
+- Install [Node.js LTS](https://nodejs.org/en/download) for Vite and the development launcher. Install [Bun](https://bun.sh/docs/installation) using the Windows instructions.
+- Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) and start it if you want to use MariaDB.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Open a new Git Bash window and check the tools.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git --version
+php -v
+composer --version
+node -v
+bun --version
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 2. Enable the PHP extensions
 
-## Contributing
+Run `php --ini`. Open the file shown under **Loaded Configuration File** in VS Code. Find the extension lines below and remove the leading semicolons. Use `pdo_mysql` for MariaDB and `pdo_sqlite` for SQLite.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```ini
+extension=fileinfo
+extension=mbstring
+extension=openssl
+extension=pdo_mysql
+extension=pdo_sqlite
+extension=sqlite3
+extension=zip
+```
 
-## Code of Conduct
+Save the file and run `php -m` to confirm that the extensions are listed.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 3. Clone the repository
 
-## Security Vulnerabilities
+Clone the project in Git Bash.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/v4ler1e/ta24bblog.git
+cd ta24bblog
+code .
+```
 
-## License
+## 4. Install project dependencies and generate the app key
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+composer install
+bun install
+cp .env.example .env
+php artisan key:generate
+```
+
+You can use `npm ci` in place of `bun install` to install from the committed npm lockfile.
+
+## 5. Set up MariaDB
+
+Set these values in `.env`. The Compose service uses port 33062 on the local machine and these credentials are for local development.
+
+```dotenv
+APP_NAME=BLOG
+DB_CONNECTION=mariadb
+DB_HOST=127.0.0.1
+DB_PORT=33062
+DB_DATABASE=blog
+DB_USERNAME=blog
+DB_PASSWORD=blog-local
+```
+
+```bash
+docker compose up -d --wait
+php artisan migrate
+php artisan db:seed
+```
+
+For SQLite, keep `DB_CONNECTION=sqlite` in `.env` and use the following commands in place of the MariaDB steps.
+
+```bash
+touch database/database.sqlite
+php artisan migrate
+php artisan db:seed
+```
+
+## 6. Run the application
+
+```bash
+composer run dev
+```
+
+Open [http://localhost:8000](http://localhost:8000) for the blog, [http://localhost:8000/buttons](http://localhost:8000/buttons) for the button exercise, or use the navigation to register or log in. Press Ctrl+C to stop the development server. Run `docker compose stop` to stop the MariaDB container while keeping its data.
+
+Run `php artisan test` to check the application and `npm run build` to compile the front-end assets for a production build.
