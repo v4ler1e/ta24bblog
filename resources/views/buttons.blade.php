@@ -7,5 +7,6 @@
     <div class="flex flex-wrap gap-3">
         <x-bootstrap-primary-button>Primary</x-bootstrap-primary-button>
         <x-bootstrap-primary-button disabled>Disabled</x-bootstrap-primary-button>
+        <button type="button" class="btn btn-primary">daisyUI primary</button>
     </div>
 @endsection
