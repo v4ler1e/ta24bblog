@@ -8,6 +8,8 @@
 </head>
 <body class="min-h-screen bg-base-200 text-base-content antialiased">
 
+    @include('partials.nav')
+
     <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         @yield('content')
     </main>
