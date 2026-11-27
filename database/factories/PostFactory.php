@@ -10,6 +10,9 @@ class PostFactory extends Factory
 {
     public function definition(): array
     {
-        return [];
+        return [
+            'title' => fake()->sentence(),
+            'body' => fake()->paragraphs(5, true),
+        ];
     }
 }
