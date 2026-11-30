@@ -19,4 +19,8 @@
             <p class="col-span-full">No posts yet.</p>
         @endforelse
     </div>
+
+    <div class="mt-8">
+        {{ $posts->links() }}
+    </div>
 @endsection
