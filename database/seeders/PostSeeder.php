@@ -9,7 +9,7 @@ class PostSeeder extends Seeder
 {
     public function run(): void
     {
-        $missingPosts = 50 - Post::count();
+        $missingPosts = 1000 - Post::count();
 
         if ($missingPosts > 0) {
             Post::factory($missingPosts)->create();
