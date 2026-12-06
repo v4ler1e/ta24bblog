@@ -7,14 +7,7 @@
 
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         @forelse ($posts as $post)
-            <article class="card bg-base-300 shadow-sm">
-                <div class="card-body">
-                    <h2 class="card-title"><a class="link-hover" href="{{ route('posts.show', $post) }}">{{ $post->title }}</a></h2>
-                    @if (filled($post->body))
-                        <p>{{ Str::limit($post->body, 150) }}</p>
-                    @endif
-                </div>
-            </article>
+            <x-post-card :post="$post" />
         @empty
             <p class="col-span-full">No posts yet.</p>
         @endforelse
