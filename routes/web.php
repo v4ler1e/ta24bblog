@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::view('/buttons', 'buttons')->name('buttons');
-Route::get('/posts/{post}', [PublicController::class, 'show'])->name('posts.show');
+Route::get('/blog/{post}', [PublicController::class, 'show'])->name('posts.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
